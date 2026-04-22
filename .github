@@ -1,0 +1,17 @@
+name: Programmatic Environment Variable Example
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Set environment variable
+        run: echo "VERSION=2.1.0" >> $GITHUB_ENV
+
+      - name: Read environment variable
+        run: echo "Version is $VERSION"
